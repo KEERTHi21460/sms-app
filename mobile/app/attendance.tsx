@@ -1,0 +1,12 @@
+import { useRouter } from 'expo-router';
+import { useEffect, useState } from 'react';
+import { ActivityIndicator, Pressable, SafeAreaView, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { apiRequest } from '../lib/api';
+
+type Report = Record<string, unknown>;
+export default function AttendanceScreen() {
+  const router = useRouter(); const [reports, setReports] = useState<Report[]>([]); const [loading, setLoading] = useState(true); const [error, setError] = useState('');
+  useEffect(() => { const date = new Date().toISOString().slice(0, 10); apiRequest<Report[]>(`/attendance/report?from_date=${date}&to_date=${date}&section=All&department=All`).then(setReports).catch(err => setError(err instanceof Error ? err.message : 'Could not load attendance')).finally(() => setLoading(false)); }, []);
+  return <SafeAreaView style={styles.page}><View style={styles.header}><Pressable onPress={() => router.back()}><Text style={styles.back}>Back</Text></Pressable><Text style={styles.headerTitle}>Attendance</Text><View /></View><ScrollView contentContainerStyle={styles.content}>{loading ? <ActivityIndicator color="#5367c9" size="large" /> : error ? <Text style={styles.error}>{error}</Text> : reports.length === 0 ? <Text style={styles.empty}>No attendance records for today.</Text> : reports.map((row, index) => <View style={styles.card} key={index}>{Object.entries(row).map(([key, value]) => <View style={styles.line} key={key}><Text style={styles.key}>{key.replaceAll('_', ' ')}</Text><Text style={styles.value}>{String(value ?? '')}</Text></View>)}</View>)}</ScrollView></SafeAreaView>;
+}
+const styles = StyleSheet.create({ page: { flex: 1, backgroundColor: '#f5f7fb' }, header: { flexDirection: 'row', justifyContent: 'space-between', padding: 18, backgroundColor: '#fff', borderBottomWidth: 1, borderBottomColor: '#e2e8f0' }, back: { color: '#5367c9', fontSize: 16 }, headerTitle: { color: '#102a5c', fontSize: 19, fontWeight: '800' }, content: { padding: 16, gap: 12 }, card: { backgroundColor: '#fff', borderRadius: 14, padding: 16, elevation: 2 }, line: { flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 9, borderBottomWidth: 1, borderBottomColor: '#eef2f7' }, key: { color: '#64748b', textTransform: 'capitalize' }, value: { color: '#102a5c', fontWeight: '700' }, error: { color: '#b42318' }, empty: { color: '#64748b', textAlign: 'center', padding: 20 } });

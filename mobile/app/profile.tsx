@@ -1,0 +1,11 @@
+import { useRouter } from 'expo-router';
+import { useEffect, useState } from 'react';
+import { ActivityIndicator, Pressable, SafeAreaView, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { apiRequest } from '../lib/api';
+
+export default function ProfileScreen() {
+  const router = useRouter(); const [profile, setProfile] = useState<Record<string, unknown> | null>(null); const [error, setError] = useState('');
+  useEffect(() => { apiRequest<{ profile: Record<string, unknown> }>('/profile').then(data => setProfile(data.profile)).catch(err => setError(err instanceof Error ? err.message : 'Could not load profile')); }, []);
+  return <SafeAreaView style={styles.page}><View style={styles.header}><Pressable onPress={() => router.back()}><Text style={styles.back}>Back</Text></Pressable><Text style={styles.headerTitle}>Profile</Text><View /></View><ScrollView contentContainerStyle={styles.content}>{error ? <Text style={styles.error}>{error}</Text> : !profile ? <ActivityIndicator color="#5367c9" /> : <View style={styles.card}>{['full_name', 'username', 'email', 'phone', 'department', 'role'].map(key => <View style={styles.field} key={key}><Text style={styles.label}>{key.replace('_', ' ')}</Text><Text style={styles.value}>{String(profile[key] || 'Not provided')}</Text></View>)}</View>}</ScrollView></SafeAreaView>;
+}
+const styles = StyleSheet.create({ page: { flex: 1, backgroundColor: '#f5f7fb' }, header: { flexDirection: 'row', justifyContent: 'space-between', padding: 18, backgroundColor: '#fff', borderBottomWidth: 1, borderBottomColor: '#e2e8f0' }, back: { color: '#5367c9', fontSize: 16 }, headerTitle: { color: '#102a5c', fontSize: 19, fontWeight: '800' }, content: { padding: 16 }, card: { backgroundColor: '#fff', borderRadius: 14, padding: 18, elevation: 2 }, field: { borderBottomWidth: 1, borderBottomColor: '#eef2f7', paddingVertical: 14 }, label: { color: '#64748b', textTransform: 'capitalize', fontSize: 13 }, value: { color: '#102a5c', fontSize: 17, marginTop: 5 }, error: { color: '#b42318' } });
