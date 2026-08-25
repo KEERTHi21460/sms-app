@@ -1,3 +1,4 @@
+
 # Student Management System (React + Flask + MySQL)
 
 ## Folder structure
@@ -88,4 +89,10 @@ Run this after adding a student in the UI — the new row will be there.
 
 ## Extending
 - Add Attendance / Reports / Calendar / Profile pages by copying the pattern in `Students.jsx` (each is just: fetch list -> render table -> form -> POST/PUT/DELETE -> re-fetch).
+- The backend already has full attendance endpoints (`/api/attendance`, `/api/attendance/report`) ready to wire up to a UI page.
+=======
+## Extending
+
+- Add Attendance / Reports / Calendar / Profile pages by copying the pattern in `Students.jsx` (each is just: fetch list -> render table -> form -> POST/PUT/DELETE -> re-fetch).
+
 - The backend already has full attendance endpoints (`/api/attendance`, `/api/attendance/report`) ready to wire up to a UI page.
