@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: sms-app
+    name: sms-app-keerthi21460
     runtime: python
     plan: free
     buildCommand: pip install -r backend/requirements.txt && npm --prefix frontend install && npm --prefix frontend run build
