@@ -4,7 +4,7 @@ import { ActivityIndicator, SafeAreaView, StyleSheet, Text, View } from 'react-n
 import { WebView } from 'react-native-webview';
 
 const host = Constants.expoConfig?.hostUri?.split(':')[0] || '127.0.0.1';
-const webUrl = process.env.EXPO_PUBLIC_WEB_URL || `http://${host}:5173`;
+const webUrl = process.env.EXPO_PUBLIC_WEB_URL || 'https://sms-app-keerthi21460.onrender.com';
 
 export default function WebApplication() {
   const [failed, setFailed] = useState(false);
@@ -13,7 +13,7 @@ export default function WebApplication() {
     return (
       <SafeAreaView style={styles.errorPage}>
         <Text style={styles.title}>Cannot load Student Management System</Text>
-        <Text style={styles.help}>Start the frontend with npm run dev and keep Flask running, then reload Expo Go.</Text>
+        <Text style={styles.help}>Check your internet connection and reload the application.</Text>
       </SafeAreaView>
     );
   }
