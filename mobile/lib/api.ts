@@ -1,7 +1,6 @@
 import Constants from 'expo-constants';
 
-const apiHost = Constants.expoConfig?.hostUri?.split(':')[0] || '127.0.0.1';
-export const API_URL = process.env.EXPO_PUBLIC_API_URL || `http://${apiHost}:5000/api`;
+export const API_URL = process.env.EXPO_PUBLIC_API_URL || 'https://sms-app-keerthi21460.onrender.com/api';
 let accessToken = '';
 
 export function setAccessToken(token: string) {

@@ -210,9 +210,12 @@ def get_current_account():
 
 @app.route("/", methods=["GET"])
 def home():
+    if os.path.isfile(os.path.join(FRONTEND_DIST, "index.html")):
+        return send_from_directory(FRONTEND_DIST, "index.html")
+
     return jsonify({
         "service": "sms-app backend",
-        "message": "Flask API is running",
+        "message": "Frontend build not found",
         "status": "success"
     })
 
@@ -224,10 +227,14 @@ def health():
 
 @app.route("/<path:path>", methods=["GET"])
 def serve_frontend(path):
-    return jsonify({
-        "success": False,
-        "message": "Backend route not found"
-    }), 404
+    if path.startswith("api/") or not os.path.isdir(FRONTEND_DIST):
+        return jsonify({"success": False, "message": "Not found"}), 404
+
+    requested_file = os.path.join(FRONTEND_DIST, path)
+    if os.path.isfile(requested_file):
+        return send_from_directory(FRONTEND_DIST, path)
+
+    return send_from_directory(FRONTEND_DIST, "index.html")
 
 
 
