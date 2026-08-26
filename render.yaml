@@ -10,9 +10,9 @@ services:
       - key: DB_HOST
         sync: false
       - key: DB_PORT
-        value: "3306"
+        value: "31544"
       - key: DB_NAME
-        value: sms_app
+        value: railway
       - key: DB_USER
         sync: false
       - key: DB_PASSWORD
