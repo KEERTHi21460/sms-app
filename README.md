@@ -33,7 +33,7 @@ code .
 ## STEP 2 — Set up MySQL (do this once)
 Open a terminal in VS Code and run:
 ```bash
-mysql -u root -p < backend/schema.sql
+mysql -u root -p sms_app < backend/schema.sql
 ```
 This creates the `sms_app` database, all tables, and seed data (matches the mockup: 5 students, 4 faculty, 3 departments, admin/admin123 login).
 
@@ -72,6 +72,24 @@ Frontend runs at **http://localhost:5173**.
 Login with:
 - Username: `admin`
 - Password: `admin123`
+
+---
+
+## Deploy as one public link with Render
+
+This repository includes `render.yaml` for a single Render web service. The deployed service serves both the React frontend and Flask API:
+
+- App: `https://YOUR-SERVICE.onrender.com/`
+- API: `https://YOUR-SERVICE.onrender.com/api/...`
+- Health check: `https://YOUR-SERVICE.onrender.com/health`
+
+1. Create a hosted MySQL database. Render does not provide MySQL, so use a provider such as Railway, Aiven, PlanetScale, or an existing cloud MySQL server.
+2. Run `backend/schema.sql` against that database.
+3. In Render, choose **New > Blueprint**, connect this GitHub repository, and deploy `render.yaml`.
+4. Set the `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, and `DB_PASSWORD` environment variables from the MySQL provider. Keep the generated `JWT_SECRET_KEY`.
+5. Add `SMTP_EMAIL` and `SMTP_APP_PASSWORD` if password-reset email is needed.
+
+The frontend already calls `/api`, so no frontend URL change is required. Use the Render service URL as the single link.
 
 ---
 
